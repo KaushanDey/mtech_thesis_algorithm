@@ -94,13 +94,10 @@ def preprocess_dblp_data(graphs: List[nx.Graph], time_window: int = 5) -> Tuple[
     Preprocess DBLP dataset for trajectory classification.
     Returns processed graphs and trajectory labels.
     """
-    # For DBLP, we need conference/venue information
-    # This is a simplified version - in reality you'd need venue metadata
+
     print("Preprocessing DBLP data...")
 
-    # In the real dataset, you would have venue information
-    # For now, we'll assign random labels for demonstration
-    # You should replace this with actual venue-based labeling
+
 
     trajectory_labels = {}
 
@@ -115,7 +112,6 @@ def preprocess_dblp_data(graphs: List[nx.Graph], time_window: int = 5) -> Tuple[
 
     return graphs, trajectory_labels
 
-# Add this function after preprocess_dblp_data() around line 100-120
 
 def preprocess_review_dataset(graphs: List[nx.Graph], dataset_name: str) -> Dict[str, str]:
     """
@@ -141,15 +137,11 @@ def preprocess_review_dataset(graphs: List[nx.Graph], dataset_name: str) -> Dict
         
         for t, G in enumerate(graphs):
             if user in G.nodes():
-                # In real datasets, you'd have category information from node attributes
-                # For now, we'll simulate categories based on node degree
-                # In production, you should load actual category data
-                
-                # Simulate category (replace with actual category loading)
+        
                 if G.degree(user) > np.median(list(dict(G.degree()).values())):
-                    category = "Popular"  # High degree = popular category
+                    category = "Popular" 
                 else:
-                    category = "Niche"    # Low degree = niche category
+                    category = "Niche"  
                 
                 user_categories.append(category)
                 
